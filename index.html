@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBTI 성격 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d12;--card:#16161f;--card2:#1e1e2a;--accent:#ff4d6d;--accent2:#ff8fa3;
+  --gold:#f9c74f;--text:#f0edf6;--muted:#9990b8;--border:rgba(255,255,255,0.08);
+}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:620px;margin:0 auto;padding:1.5rem 1rem 3rem}
+
+.hero{text-align:center;padding:2rem 0 1.5rem}
+.hero-badge{display:inline-block;background:rgba(255,77,109,0.15);border:1px solid rgba(255,77,109,0.4);color:var(--accent2);font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:1rem;letter-spacing:.08em}
+.hero h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(2.5rem,10vw,4rem);color:#fff;line-height:1;margin-bottom:.5rem;letter-spacing:.05em}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);font-size:14px;line-height:1.7}
+
+.prog-wrap{margin:1.5rem 0 1rem}
+.prog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+.prog-label{font-size:12px;color:var(--muted)}
+.prog-num{font-size:13px;font-weight:500;color:var(--accent2)}
+.prog-bar{height:4px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),#ff8fa3);border-radius:4px;transition:width .4s ease}
+
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.q-num{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.06em;margin-bottom:.75rem}
+.q-text{font-size:16px;font-weight:500;line-height:1.65;color:var(--text);margin-bottom:1.25rem}
+
+.choices{display:flex;flex-direction:column;gap:.5rem}
+.choice-btn{
+  background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  padding:.75rem 1rem;font-size:14px;color:var(--muted);text-align:left;
+  cursor:pointer;transition:all .15s;font-family:'Noto Sans KR',sans-serif;line-height:1.5
+}
+.choice-btn:hover{border-color:rgba(255,77,109,0.5);color:var(--text);background:rgba(255,77,109,0.08)}
+.choice-btn.selected{border-color:var(--accent);color:var(--text);background:rgba(255,77,109,0.12)}
+.choice-btn .score-pill{float:right;font-size:11px;background:rgba(255,77,109,0.2);color:var(--accent2);padding:2px 8px;border-radius:10px;margin-left:8px;margin-top:1px}
+
+.nav-row{display:flex;gap:.75rem;margin-top:1rem}
+.btn-prev,.btn-next{
+  flex:1;padding:.75rem;border-radius:10px;font-size:14px;font-weight:500;
+  cursor:pointer;transition:all .15s;font-family:'Noto Sans KR',sans-serif;border:none
+}
+.btn-prev{background:var(--card2);color:var(--muted)}
+.btn-prev:hover{color:var(--text)}
+.btn-next{background:var(--accent);color:#fff}
+.btn-next:hover{background:#ff2050}
+.btn-next:disabled{background:rgba(255,77,109,0.2);color:rgba(255,77,109,0.4);cursor:not-allowed}
+
+.dim-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+.dim-tag{font-size:10px;font-weight:500;padding:3px 10px;border-radius:10px;background:rgba(255,255,255,0.06);color:var(--muted);letter-spacing:.04em}
+.dim-tag.active{background:rgba(255,77,109,0.15);color:var(--accent2)}
+
+.result-wrap{display:none;text-align:center;padding:1rem 0}
+.result-emoji{font-size:72px;line-height:1;margin-bottom:1rem}
+.result-type{font-family:'Black Han Sans',sans-serif;font-size:3.5rem;color:var(--accent);margin-bottom:.5rem;letter-spacing:.05em}
+.result-name{font-size:1.1rem;font-weight:500;color:var(--text);margin-bottom:1.5rem}
+.result-desc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;text-align:left;margin-bottom:1.5rem;font-size:14px;line-height:1.8;color:#ccc5e0}
+.result-bars{margin-bottom:1.5rem}
+.result-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.result-bar-label{font-size:12px;color:var(--muted);min-width:70px;text-align:right}
+.result-bar-track{flex:1;height:6px;background:rgba(255,255,255,0.08);border-radius:6px;overflow:hidden}
+.result-bar-fill{height:100%;border-radius:6px;transition:width 1s ease}
+.result-bar-val{font-size:12px;font-weight:500;min-width:30px;color:var(--muted)}
+.match-row{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;justify-content:center}
+.match-chip{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:.4rem .75rem;font-size:12px;color:var(--muted)}
+.match-chip strong{color:var(--text)}
+.btn-retry{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:.75rem 2rem;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .15s}
+.btn-retry:hover{border-color:var(--accent);color:var(--accent)}
+.share-btn{background:var(--accent);color:#fff;border:none;padding:.75rem 2rem;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer;font-family:'Noto Sans KR',sans-serif;margin-left:.5rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+  <div class="hero-badge">2026 유행 밈 성격 테스트</div>
+  <h1>SB<span>TI</span></h1>
+  <p>MBTI의 진지함은 빼고 재미를 극대화한<br>풍자 성격 분석 테스트 · 30문항 · 약 5분</p>
+</div>
+
+<div id="test-area">
+  <div class="prog-wrap">
+    <div class="prog-header">
+      <span class="prog-label" id="prog-label">자아 인식 모델</span>
+      <span class="prog-num" id="prog-num">1 / 30</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:3.33%"></div></div>
+  </div>
+
+  <div class="dim-tags" id="dim-tags"></div>
+
+  <div class="q-card">
+    <div class="q-num" id="q-num">Q01 · 자아 인식</div>
+    <div class="q-text" id="q-text"></div>
+    <div class="choices" id="choices"></div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn-prev" id="btn-prev" onclick="prevQ()">← 이전</button>
+    <button class="btn-next" id="btn-next" onclick="nextQ()" disabled>다음 →</button>
+  </div>
+</div>
+
+<div class="result-wrap" id="result-wrap">
+  <div class="result-emoji" id="r-emoji"></div>
+  <div class="result-type" id="r-type"></div>
+  <div class="result-name" id="r-name"></div>
+  <div class="result-desc" id="r-desc"></div>
+  <div class="result-bars" id="r-bars"></div>
+  <div class="match-row" id="r-matches"></div>
+  <button class="btn-retry" onclick="retry()">← 다시 테스트</button>
+  <button class="share-btn" onclick="share()">결과 공유</button>
+</div>
+</div>
+
+<script>
+const MODELS=['자아 인식','감정 패턴','태도 성향','행동 동력','사회적 스타일'];
+const DIMS=[
+  ['자기 인식','자아 강도'],['감정 안정성','공감 능력'],
+  ['낙관성','개방성'],['성취 동기','충동성'],['친화성','주도성']
+];
+
+const QUESTIONS=[
+  {m:0,d:0,t:'아침에 눈을 뜨면 제일 먼저 드는 생각은?',c:['오늘도 내가 최고다','그냥 살아있구나','내가 왜 태어났지...']},
+  {m:0,d:0,t:'친구가 "너는 어떤 사람이야?"라고 물으면?',c:['한 문장으로 완벽하게 설명한다','음... 복잡해...','나도 몰라서 되게 당황한다']},
+  {m:0,d:1,t:'거울을 보며 드는 감정은?',c:['합격. 오늘도 훌륭하다','그냥 얼굴이 있다','설정을 바꾸고 싶다']},
+  {m:0,d:1,t:'나의 단점을 말하라고 하면?',c:['준비된 리스트가 있다','조금 있긴 한데...','단점이 너무 많아서 어디서부터...']},
+  {m:0,d:0,t:'내가 화가 났을 때 나는?',c:['정확히 왜 화났는지 안다','그냥 기분이 나쁜 것 같다','화났는지 슬픈지도 모르겠다']},
+  {m:0,d:1,t:'인생 목표를 물어보면?',c:['명확하게 대답한다','대충은 있다','살아남기가 목표다']},
+  {m:1,d:0,t:'슬픈 영화를 볼 때 나는?',c:['안 운다. 감동은 받지만 눈물은 없다','가끔 찡하다','예고편만 봐도 폭풍 오열']},
+  {m:1,d:0,t:'일이 잘못됐을 때 내 반응은?',c:['해결책을 바로 찾는다','잠깐 멘붕 후 회복','며칠간 반추하며 자책한다']},
+  {m:1,d:1,t:'친구가 울고 있다. 나는?',c:['같이 울어준다','어깨를 두드린다','어떡하지... 나도 그냥 서있는다']},
+  {m:1,d:1,t:'누군가 힘들다고 할 때 내 첫 반응은?',c:['왜 힘든지 이유를 듣는다','일단 위로부터 한다','뭐라고 해야 할지 몰라서 패닉']},
+  {m:1,d:0,t:'시험에서 떨어지면?',c:['다음번엔 붙겠다고 생각한다','실망하지만 금방 털어낸다','한동안 세상이 무너진 기분이다']},
+  {m:1,d:1,t:'누군가 나에게 상처 주는 말을 했을 때?',c:['흘려듣는다','기억은 나지만 괜찮다','3년 뒤에도 기억하고 있다']},
+  {m:2,d:0,t:'내일 지구가 멸망한다면?',c:['마지막 날을 즐긴다','가족한테 연락한다','어차피 그럴 것 같았다']},
+  {m:2,d:0,t:'새로운 도전 앞에서 나는?',c:['설레고 기대된다','긴장되지만 해본다','일단 왜 해야 하는지부터 모르겠다']},
+  {m:2,d:1,t:'처음 보는 장르의 음악을 틀면?',c:['일단 신기해서 끝까지 듣는다','괜찮으면 계속 듣는다','익숙한 거 다시 튼다']},
+  {m:2,d:1,t:'여행지 선택은?',c:['가본 적 없는 곳으로 즉흥 결정','조사 후 새로운 곳','가본 곳 또 간다']},
+  {m:2,d:0,t:'모르는 사람과 대화할 때 나는?',c:['어디서든 잘 어울린다','주제가 맞으면 잘 된다','모르는 사람이랑 왜 얘기해야 함?']},
+  {m:2,d:1,t:'나는 변화를?',c:['환영한다. 변해야 성장하니까','적응은 하지만 좋지는 않다','변화가 제일 싫다']},
+  {m:3,d:0,t:'목표가 생기면?',c:['바로 실행 계획을 짠다','천천히 준비한다','목표는 있는데 안 하게 된다']},
+  {m:3,d:0,t:'하루에 해야 할 일이 많으면?',c:['우선순위 정해서 다 처리한다','중요한 것만 한다','압도되어서 아무것도 못한다']},
+  {m:3,d:1,t:'충동구매를 해본 적이?',c:['거의 없다. 다 계획 구매','가끔 있다','카트에 물건이 쌓여 있다']},
+  {m:3,d:1,t:'기회가 왔을 때 나는?',c:['잡는다. 안 하면 후회하니까','신중히 판단 후 결정','기회인지도 모르고 지나간다']},
+  {m:3,d:0,t:'마감이 없다면?',c:['스스로 마감을 만든다','천천히 하다가 끝내긴 한다','영원히 안 한다']},
+  {m:3,d:1,t:'맛집 줄이 길다면?',c:['기다린다. 목표가 생겼으니까','30분까지는 기다린다','포기하고 편의점 간다']},
+  {m:4,d:0,t:'단체 모임에서 나는?',c:['자연스럽게 분위기를 이끈다','참여는 하지만 조용하다','빨리 집에 가고 싶다']},
+  {m:4,d:0,t:'처음 만난 사람에게 연락처를 물어보는 편?',c:['먼저 물어본다','분위기가 맞으면','내가 먼저는 절대 못한다']},
+  {m:4,d:1,t:'팀 프로젝트에서 나의 포지션은?',c:['리더. 안 맡으면 불안하다','핵심 팀원','주어진 것만 한다']},
+  {m:4,d:1,t:'친구가 틀린 말을 할 때?',c:['바로 정정한다','상황 봐서 말한다','그냥 맞장구 친다']},
+  {m:4,d:0,t:'발표를 시키면?',c:['준비했으면 자신 있게 한다','떨리지만 한다','심장이 입 밖으로 나올 것 같다']},
+  {m:4,d:1,t:'내가 원하는 것을 상대방에게 말하는 편?',c:['명확하게 말한다','돌려서 표현한다','말 못하고 혼자 서운하다']},
+];
+
+const TYPES=[
+  {code:'CTRL',name:'통제자',emoji:'👑',min:75,
+    desc:'당신은 모든 상황을 장악합니다. 계획 없이 움직이는 사람들을 이해하지 못하며, 항상 리더 포지션에 있거나 그걸 원합니다. 친구들이 당신에게 결정을 맡기는 이유가 있어요. 단, 혼자 다 짊어지다가 번아웃이 올 수도.',
+    color:'#f9c74f'},
+  {code:'BOSS',name:'보스',emoji:'💼',min:65,
+    desc:'리더십이 넘치고 목표 지향적입니다. 상황을 파악하고 움직임이 빠릅니다. 주변 사람들이 당신을 믿고 따르는 편이에요. 다만 가끔은 쉬어가는 것도 전략입니다.',
+    color:'#ff8fa3'},
+  {code:'SEXY',name:'매력덩어리',emoji:'✨',min:55,
+    desc:'사람들이 자석처럼 끌려옵니다. 분위기를 읽는 능력이 탁월하고, 공감 능력도 높아요. 자기 자신을 꽤 잘 알고 있으며 감정 표현도 자연스럽습니다.',
+    color:'#c084fc'},
+  {code:'SOLO',name:'고독자',emoji:'🌑',min:45,
+    desc:'혼자가 편한 당신. 사람에게 에너지를 쓰는 게 피곤하고, 나만의 세계가 확실합니다. 깊은 사람이지만 겉으로는 잘 드러내지 않아요. 고독을 즐기는 건지, 익숙해진 건지 한번쯤 생각해보면 좋을 것 같아요.',
+    color:'#60a5fa'},
+  {code:'FAKE',name:'가짜 인간',emoji:'🎭',min:35,
+    desc:'겉으로는 멀쩡해 보이지만 속으로는 복잡합니다. 상황에 따라 다른 페르소나를 구사하는 능력자. 진짜 나를 아는 사람이 몇 없을 수도 있어요. 그게 편한지, 외로운지는 본인만 알겠죠.',
+    color:'#4ade80'},
+  {code:'DEAD',name:'망자',emoji:'💀',min:20,
+    desc:'감정도 의욕도 희박한 상태입니다. 세상이 귀찮고, 특별히 원하는 것도 없어요. 지쳐 있는 건 아닌지 체크해볼 때가 됐습니다. 가끔은 아무것도 안 해도 괜찮아요.',
+    color:'#9990b8'},
+  {code:'DRUNK',name:'술꾼',emoji:'🍺',min:0,
+    desc:'충동적이고 즉흥적입니다. 계획은 없지만 삶은 재미있어요. 감정 기복이 있고, 분위기를 타는 편. 오늘 밤 술 한 잔이 당신을 기다립니다. (풍자 결과입니다, 건강 챙기세요!)',
+    color:'#f97316'},
+];
+
+let cur=0, answers=new Array(30).fill(null);
+
+function dimLabel(q){return DIMS[q.m][q.d]}
+function modelLabel(q){return MODELS[q.m]}
+
+function render(){
+  const q=QUESTIONS[cur];
+  document.getElementById('prog-num').textContent=`${cur+1} / 30`;
+  document.getElementById('prog-fill').style.width=`${((cur+1)/30*100).toFixed(1)}%`;
+  document.getElementById('prog-label').textContent=modelLabel(q);
+  document.getElementById('q-num').textContent=`Q${String(cur+1).padStart(2,'0')} · ${dimLabel(q)}`;
+  document.getElementById('q-text').textContent=q.t;
+
+  const dimEl=document.getElementById('dim-tags');
+  dimEl.innerHTML=MODELS.map((m,i)=>`<span class="dim-tag${q.m===i?' active':''}">${m}</span>`).join('');
+
+  const choicesEl=document.getElementById('choices');
+  choicesEl.innerHTML=q.c.map((c,i)=>{
+    const sel=answers[cur]===i?'selected':'';
+    return `<button class="choice-btn ${sel}" onclick="select(${i})">${c}<span class="score-pill">${3-i}점</span></button>`;
+  }).join('');
+
+  document.getElementById('btn-prev').style.opacity=cur===0?'0.3':'1';
+  document.getElementById('btn-prev').disabled=cur===0;
+  document.getElementById('btn-next').disabled=answers[cur]===null;
+
+  const isLast=cur===29;
+  document.getElementById('btn-next').textContent=isLast?'결과 보기 →':'다음 →';
+}
+
+function select(i){
+  answers[cur]=i;
+  document.querySelectorAll('.choice-btn').forEach((b,j)=>{
+    b.classList.toggle('selected',j===i);
+  });
+  document.getElementById('btn-next').disabled=false;
+}
+
+function nextQ(){
+  if(cur<29){cur++;render();}
+  else showResult();
+}
+function prevQ(){if(cur>0){cur--;render();}}
+
+function showResult(){
+  const total=answers.reduce((s,a,i)=>s+(a===null?2:2-a),0);
+  const pct=Math.round(total/60*100);
+
+  const type=TYPES.find(t=>pct>=t.min)||TYPES[TYPES.length-1];
+
+  const modelScores=MODELS.map((_,mi)=>{
+    const qs=QUESTIONS.filter((q)=>q.m===mi);
+    const ans=qs.map((q)=>{const qi=QUESTIONS.indexOf(q);return answers[qi]===null?1:2-answers[qi];});
+    return Math.round(ans.reduce((s,a)=>s+a,0)/qs.length/2*100);
+  });
+
+  document.getElementById('test-area').style.display='none';
+  const rw=document.getElementById('result-wrap');
+  rw.style.display='block';
+  document.getElementById('r-emoji').textContent=type.emoji;
+  document.getElementById('r-type').textContent=type.code;
+  document.getElementById('r-name').textContent=`${type.name} (총점 ${pct}점)`;
+  document.getElementById('r-desc').textContent=type.desc;
+
+  const barColors=['#f9c74f','#ff8fa3','#c084fc','#60a5fa','#4ade80'];
+  document.getElementById('r-bars').innerHTML=MODELS.map((m,i)=>`
+    <div class="result-bar-row">
+      <div class="result-bar-label">${m}</div>
+      <div class="result-bar-track"><div class="result-bar-fill" style="width:${modelScores[i]}%;background:${barColors[i]}"></div></div>
+      <div class="result-bar-val">${modelScores[i]}</div>
+    </div>`).join('');
+
+  const others=TYPES.filter(t=>t.code!==type.code).sort(()=>Math.random()-.5).slice(0,3);
+  document.getElementById('r-matches').innerHTML=`<div class="match-chip">비슷한 유형</div>`+others.map(t=>`<div class="match-chip">${t.emoji} <strong>${t.code}</strong></div>`).join('');
+}
+
+function retry(){
+  cur=0;answers=new Array(30).fill(null);
+  document.getElementById('result-wrap').style.display='none';
+  document.getElementById('test-area').style.display='block';
+  render();
+}
+
+function share(){
+  const type=document.getElementById('r-type').textContent;
+  const name=document.getElementById('r-name').textContent;
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(`나의 SBTI 결과는 ${type} (${name}) 🎉`).then(()=>{
+      alert('클립보드에 복사됐어요!');
+    });
+  }
+}
+
+render();
+</script>
+</body>
+</html>
